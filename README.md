@@ -1,41 +1,63 @@
-# RAG Document Chatbot
+# 🔍 RAG Document Chatbot (Modular, Grounded, Production-Ready Design)
 
-A Retrieval-Augmented Generation (RAG) chatbot built from scratch using a modular architecture.
+A Retrieval-Augmented Generation (RAG) chatbot built from scratch using a modular architecture and local embeddings.
 
-## 🚀 Tech Stack
+This project demonstrates practical implementation of:
 
-- SentenceTransformers (all-MiniLM-L6-v2)
-- FAISS (IndexFlatIP with cosine similarity)
-- Groq LLM API (OpenAI-compatible client)
-- Streamlit (UI)
-- Python
+- Document ingestion
+- Word-based chunking with overlap
+- Embedding generation
+- Vector similarity search (FAISS)
+- Cosine similarity via normalization
+- Prompt construction & hallucination control
+- LLM integration (Groq API)
+- Streamlit user interface
 
 ---
 
-## 🧠 Architecture
+## 🧠 System Architecture
 
 User Query  
-→ Query Embedding  
-→ FAISS Similarity Search (Top-K)  
-→ Context Retrieval  
-→ Prompt Construction  
-→ LLM Generation  
+→ Query Embedding (SentenceTransformers)  
+→ FAISS Vector Search (Top-K retrieval)  
+→ Context Assembly  
+→ Structured Prompt Construction  
+→ LLM Generation (Groq API)  
 → Grounded Response  
 
 ---
 
-## 🔍 Key Design Decisions
+## ⚙️ Key Engineering Decisions
 
-- Word-based chunking (to avoid broken tokens)
-- Overlap strategy for semantic continuity
-- Embedding normalization for cosine similarity
-- Modular separation:
-  - ingest.py
-  - vector_store.py
-  - rag_pipeline.py
-  - llm_client.py
-  - app.py
-- Strict hallucination control via system prompting
+### 1️⃣ Word-Based Chunking
+- Avoided character-level splitting
+- Prevented broken words and overlap corruption
+- Improved semantic continuity
+
+### 2️⃣ Cosine Similarity Implementation
+- Converted embeddings to `float32`
+- Normalized vectors (unit length)
+- Used FAISS `IndexFlatIP`
+- Inner product becomes cosine similarity
+
+### 3️⃣ Modular Code Structure
+
+- `ingest.py` → Document loading + chunking
+- `vector_store.py` → Normalization + FAISS indexing
+- `rag_pipeline.py` → Retrieval + prompt construction
+- `llm_client.py` → LLM API interface
+- `app.py` → Streamlit UI
+
+This enables isolated upgrades without breaking the pipeline.
+
+### 4️⃣ Hallucination Control
+
+Strict system instruction:
+
+- Answer ONLY from retrieved context
+- If answer not found → return "I don't know."
+
+This enforces grounding behavior.
 
 ---
 
@@ -54,13 +76,14 @@ streamlit run app.py
 
 ---
 
-## 🎯 Future Improvements
+## 🚀 Future Improvements
 
-- PDF support
+- PDF ingestion support
 - Hybrid search (BM25 + vector)
 - Reranking layer
 - Query expansion
-- Evaluation layer (RAGAS)
+- RAG evaluation (RAGAS)
+- Caching & production optimization
 
 ---
 
